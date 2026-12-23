@@ -1,0 +1,2 @@
+# CSC125
+For GUST's CSC125
