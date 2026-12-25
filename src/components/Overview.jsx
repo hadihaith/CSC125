@@ -14,7 +14,7 @@ export default function Overview({ completedIds, streak, onSelectChapter, onSele
     <div>
       <div className="page-header">
         <div className="eyebrow">CSC 125 · Fall 2026 · Interactive Java Study Studio</div>
-        <h1 className="page-title">Master Chapters 1–5 the Visual Way</h1>
+        <h1 className="page-title">Master Chapters 1–11 the Visual Way</h1>
         <p className="page-subtitle">
           Every chapter is simplified into bite-sized concepts, an interactive lab, live code checks that flash{' '}
           <strong style={{ color: 'var(--success-text)' }}>✓ CORRECT</strong> or{' '}
@@ -60,8 +60,8 @@ export default function Overview({ completedIds, streak, onSelectChapter, onSele
       </div>
 
       <div className="section-heading-row">
-        <h2>Your 5-Chapter Roadmap</h2>
-        <span className="small muted">Modular design — ready for Ch 6+ later</span>
+        <h2>Your 11-Chapter Roadmap</h2>
+        <span className="small muted">Complete CSC 125 curriculum — Ch 1–11</span>
       </div>
 
       <div className="grid-5">

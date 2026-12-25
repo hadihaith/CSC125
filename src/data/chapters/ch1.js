@@ -177,7 +177,7 @@ public class WelcomeWithThreeMessages {
         {
           id: 'semi',
           label: 'Ends println statement with a semicolon (;)',
-          test: (_, c) => /System\.out\.println\s*\([^)]+\)\s*;/.test(c),
+          test: (_, c) => /System\.out\.println\s*\([\s\S]*?\)\s*;/.test(c),
           failHint: 'Do not forget the trailing semicolon ;',
         },
       ],
@@ -284,6 +284,15 @@ System.out.println("fun!");`,
       multiline: true,
       explanation: 'print("Java ") does NOT move to a new line, so "is" appears right after it on line 1. Then println moves to line 2 for "fun!".',
     },
+    {
+      id: 'ch1-out-5',
+      title: 'Midterm Short Answer · Precedence',
+      prompt: 'What is the output of the following Java statement?',
+      code: `System.out.println((4 + 2) * 3);`,
+      expectedOutput: '18',
+      multiline: false,
+      explanation: 'Parentheses are evaluated first: (4 + 2) = 6, then 6 * 3 = 18.',
+    },
   ],
   bugHunters: [
     {
@@ -385,6 +394,38 @@ System.out.println("fun!");`,
       options: ['Syntax Error', 'Runtime Error', 'Logic Error', 'Comment Error'],
       correctIndex: 1,
       explanation: 'Division by zero compiles cleanly, then terminates the program abnormally while running — a Runtime Error.',
+    },
+    {
+      id: 'ch1-qc-5',
+      tag: 'True / False',
+      midtermStyle: true,
+      question: 'A logic error always causes the program to terminate abnormally.',
+      options: ['True', 'False'],
+      correctIndex: 1,
+      explanation: 'False! A runtime error terminates the program abnormally. A logic error compiles and runs without crashing, but produces the wrong output.',
+    },
+    {
+      id: 'ch1-qc-6',
+      tag: 'True / False',
+      midtermStyle: true,
+      question: 'The return type of a method that does not return a value is written as void.',
+      options: ['True', 'False'],
+      correctIndex: 0,
+      explanation: 'True! That is why main is declared as public static void main(String[] args).',
+    },
+    {
+      id: 'ch1-qc-7',
+      tag: 'Fill in the Blank',
+      midtermStyle: true,
+      question: 'Which keyword should replace the blank in this Java entry-point method?',
+      code: `public class Hello {
+  public static _______ main(String[] args) {
+    System.out.println("Welcome to CSC 125!");
+  }
+}`,
+      options: ['void', 'int', 'String', 'double'],
+      correctIndex: 0,
+      explanation: 'The main method does not return a value, so its return type must be void.',
     },
   ],
 };

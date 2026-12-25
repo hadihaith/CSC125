@@ -434,5 +434,44 @@ System.out.println("i = " + i + ", k = " + k);`,
       correctIndex: 1,
       explanation: 'Java widens automatically (small → big), but narrowing (big → small, like double → int) ALWAYS requires explicit casting.',
     },
+    {
+      id: 'ch2-qc-6',
+      tag: 'Fill in the Blank',
+      midtermStyle: true,
+      question: 'Which method should replace the blank to correctly read a decimal number from the user?',
+      code: `Scanner input = new Scanner(System.in);
+System.out.print("Enter the price: ");
+double price = input._______();`,
+      options: ['nextDouble()', 'print()', 'nextInt()', 'nextLine()'],
+      correctIndex: 0,
+      explanation: 'Use nextDouble() on a Scanner object to read a double (decimal) value from the keyboard.',
+    },
+    {
+      id: 'ch2-qc-7',
+      tag: 'Output Trace',
+      midtermStyle: true,
+      question: 'What is the output of the following Java program?',
+      code: `public class Test {
+  public static void main(String[] args) {
+    int x = 3;
+    int y = 6;
+    System.out.print(++x + " ");
+    System.out.print(y++ + " ");
+    System.out.print(x - y);
+  }
+}`,
+      options: ['3 6 -3', '4 7 -3', '4 7 -2', '4 6 -3'],
+      correctIndex: 3,
+      explanation: '++x increments x to 4 first and prints "4 ". y++ prints 6 first and then increments y to 7. Finally, x - y is 4 - 7 = -3 → "4 6 -3".',
+    },
+    {
+      id: 'ch2-qc-8',
+      tag: 'True / False',
+      midtermStyle: true,
+      question: 'In Java, the expression 5 / 2 evaluates to 2.5.',
+      options: ['True', 'False'],
+      correctIndex: 1,
+      explanation: 'False! Both 5 and 2 are integers, so Java performs integer division and truncates the decimal part to 2. Use 5.0 / 2 for 2.5.',
+    },
   ],
 };

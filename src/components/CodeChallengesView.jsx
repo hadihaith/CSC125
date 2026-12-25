@@ -36,11 +36,12 @@ function CodeLabCard({ lab, isDone, onResult }) {
   return (
     <div key={`${lab.id}-${result && !result.allPassed ? attemptKey : 0}`} className={`challenge-card ${cardState}`}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
-        <div>
+        <div style={{ flex: 1, minWidth: 220 }}>
           <h3 className="card-title" style={{ margin: 0 }}>{lab.title}</h3>
           <p className="card-desc" style={{ margin: '4px 0 12px' }}>{lab.prompt}</p>
         </div>
         <div className="btn-row">
+          {lab.examStyle && <span className="status-badge midterm">{lab.examStyle}</span>}
           <span className="status-badge neutral">{lab.difficulty}</span>
           {result ? (
             <span className={`status-badge ${result.allPassed ? 'correct' : 'wrong'}`}>
@@ -52,12 +53,21 @@ function CodeLabCard({ lab, isDone, onResult }) {
         </div>
       </div>
 
+      {lab.instructions && (
+        <ol className="lab-instructions">
+          {lab.instructions.map((step, i) => (
+            <li key={i}>{step}</li>
+          ))}
+        </ol>
+      )}
+
       <div className="editor-shell">
         <div className="editor-gutter" aria-hidden="true">{gutter}</div>
         <textarea
           className="editor-textarea"
           value={code}
           spellCheck={false}
+          rows={lab.instructions ? 12 : undefined}
           aria-label={`Java code editor for ${lab.title}`}
           onChange={(e) => setCode(e.target.value)}
         />
@@ -272,7 +282,7 @@ export default function CodeChallengesView({ chapter, completedIds, onResult, on
       <div className="next-step-bar">
         <div>
           <strong>Almost done with Chapter {chapter.number}!</strong>
-          <div className="small muted">Test your eye on Bug Hunter & rapid concept checks next.</div>
+          <div className="small muted">Test your eye on Bug Hunter & midterm-style concept checks next.</div>
         </div>
         <button type="button" className="btn btn-primary" onClick={onNext}>
           Next: Bug Hunter & Quiz →

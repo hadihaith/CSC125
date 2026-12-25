@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ClickableJavaCode } from '../utils/javaHighlight.jsx';
+import { ClickableJavaCode, JavaCode } from '../utils/javaHighlight.jsx';
 
 function BugHunterCard({ item, isDone, onResult }) {
   const [selectedLine, setSelectedLine] = useState(null);
@@ -121,10 +121,18 @@ function QuickCheckCard({ item, index, isDone, onResult }) {
 
   return (
     <div key={`${item.id}-${isWrong ? attemptKey : 0}`} className={`challenge-card ${cardState}`}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
-        <div style={{ fontWeight: 700, fontSize: 15 }}>
-          <span className="muted" style={{ marginRight: 6 }}>Q{index + 1}.</span>
-          {item.question}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10, flexWrap: 'wrap' }}>
+        <div style={{ flex: 1, minWidth: 220 }}>
+          {(item.tag || item.midtermStyle) && (
+            <div className="btn-row" style={{ marginBottom: 7 }}>
+              {item.tag && <span className="status-badge neutral">{item.tag}</span>}
+              {item.midtermStyle && <span className="status-badge midterm">Midterm Style</span>}
+            </div>
+          )}
+          <div style={{ fontWeight: 700, fontSize: 15 }}>
+            <span className="muted" style={{ marginRight: 6 }}>Q{index + 1}.</span>
+            {item.question}
+          </div>
         </div>
         {isCorrect ? (
           <span className="status-badge correct">✓ CORRECT</span>
@@ -134,6 +142,12 @@ function QuickCheckCard({ item, index, isDone, onResult }) {
           <span className="status-badge correct">✓ MASTERED</span>
         ) : null}
       </div>
+
+      {item.code && (
+        <div style={{ marginTop: 12 }}>
+          <JavaCode code={item.code} filename="Question.java" />
+        </div>
+      )}
 
       <div className="option-grid">
         {item.options.map((opt, optIdx) => {
@@ -188,8 +202,8 @@ export default function BugHunterQuizView({ chapter, completedIds, onResult, nex
       ))}
 
       <div className="section-heading-row">
-        <h2>Part B · Rapid Concept Checks</h2>
-        <span className="small muted">Instant ✓ / ✗ feedback with slide explanations</span>
+        <h2>Part B · Midterm-Style Checks & Quiz</h2>
+        <span className="small muted">T/F · Fill-in-Blank · Output Trace · Loop Count</span>
       </div>
       {chapter.quickChecks.map((item, idx) => (
         <QuickCheckCard

@@ -5,7 +5,7 @@ export default function LessonView({ chapter, onNext }) {
   return (
     <div>
       {chapter.sections.map((section) => (
-        <div key={section.id} className="card">
+        <div key={section.id} id={section.id} className="card lesson-section-anchor">
           <h3 className="card-title">{section.title}</h3>
           <p className="card-desc">{section.summary}</p>
 

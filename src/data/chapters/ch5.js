@@ -258,6 +258,90 @@ System.out.println(sum);  // 15`,
         },
       ],
     },
+    {
+      id: 'ch5-lab-5',
+      title: 'Convert while to do-while (Complete Program)',
+      examStyle: 'Midterm Style',
+      prompt: 'Convert the sentinel while loop (reads integers until 0 and sums them) into a complete Java program using a do-while loop.',
+      instructions: [
+        'Import java.util.Scanner and declare public class Test with public static void main(String[] args).',
+        'Create Scanner input = new Scanner(System.in);, int sum = 0;, and int number;.',
+        'Convert while (number != 0) into a do { ... } while (number != 0); loop (note the semicolon!).',
+        'Inside the do block, prompt for an integer, read number = input.nextInt();, and add sum += number;.',
+      ],
+      difficulty: 'Hard',
+      filename: 'Test.java',
+      starterCode: `import java.util.Scanner;
+public class Test {
+  public static void main(String[] args) {
+    // Write your do-while conversion here
+
+  }
+}`,
+      hint: 'In do-while, the condition goes at the END (not after "do"!), and it MUST end with a semicolon: do { System.out.println("..."); number = input.nextInt(); sum += number; } while (number != 0);',
+      solution: `import java.util.Scanner;
+public class Test {
+  public static void main(String[] args) {
+    Scanner input = new Scanner(System.in);
+    int sum = 0;
+    int number;
+    do {
+      System.out.println("Enter an integer (the input ends if it is 0)");
+      number = input.nextInt();
+      sum += number;
+    } while (number != 0);
+    System.out.println("The sum is " + sum);
+  }
+}`,
+      expectedOutput: 'Reads integers until 0 is entered and adds them into sum.',
+      wrongOutput: 'Check every failed requirement above — remember do { ... } while (number != 0); ends with ;',
+      checks: [
+        {
+          id: 'import-scanner',
+          label: '1a. Imports java.util.Scanner;',
+          test: (_, c) => /\bimport\s+java\.util\.(?:Scanner|\*)\s*;/.test(c),
+          failHint: 'Keep import java.util.Scanner; at the top of the file.',
+        },
+        {
+          id: 'cls-main',
+          label: '1b. Declares public class Test and main method',
+          test: (_, c) =>
+            /\bpublic\s+class\s+Test\b/.test(c) &&
+            /\bpublic\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s+\w+\s*\)/.test(c),
+          failHint: 'Keep public class Test { public static void main(String[] args) { ... } }',
+        },
+        {
+          id: 'scanner-vars',
+          label: '2. Creates Scanner input, int sum = 0;, and declares number',
+          test: (_, c) =>
+            /Scanner\s+input\s*=\s*new\s+Scanner\s*\(\s*System\.in\s*\)\s*;/.test(c) &&
+            /\bint\s+sum\s*=\s*0\s*;/.test(c) &&
+            /\bint\s+number\b/.test(c),
+          failHint: 'Watch typos ("new" not "ne", "sum" not "um"): Scanner input = new Scanner(System.in); int sum = 0; int number;',
+        },
+        {
+          id: 'dowhile-syntax',
+          label: '3. Uses valid do { ... } while (number != 0); (with trailing ;)',
+          test: (_, c) =>
+            /\bdo\s*\{[\s\S]*\}\s*while\s*\(\s*number\s*!=\s*0\s*\)\s*;/.test(c),
+          failHint: 'Do NOT write do (number != 0)! Put the condition at the end with a semicolon: do { ... } while (number != 0);',
+        },
+        {
+          id: 'read-and-sum',
+          label: '4. Inside do block: reads input.nextInt() and updates sum',
+          test: (_, c) => {
+            const match = c.match(/\bdo\s*\{([\s\S]*)\}\s*while\s*\(/);
+            if (!match) return false;
+            const body = match[1];
+            return (
+              /number\s*=\s*input\.nextInt\s*\(\s*\)\s*;/.test(body) &&
+              /(?:sum\s*\+=\s*number\s*;|sum\s*=\s*sum\s*\+\s*number\s*;)/.test(body)
+            );
+          },
+          failHint: 'Inside the do { } braces, read number = input.nextInt(); (check spelling of input) and add sum += number;',
+        },
+      ],
+    },
   ],
   predictOutputs: [
     {
@@ -344,6 +428,17 @@ do {
       expectedOutput: '10 7 4 1',
       multiline: false,
       explanation: '10 → 7 → 4 → 1 → -2 (loop stops when number > 0 is false).',
+    },
+    {
+      id: 'ch5-out-7',
+      title: 'Midterm Short Answer · Repeating Text',
+      prompt: 'What is the output of the following code?',
+      code: `for (int i = 1; i <= 3; i++) {
+  System.out.print("Java ");
+}`,
+      expectedOutput: 'Java Java Java',
+      multiline: false,
+      explanation: 'Because print() stays on the same line and i runs for 1, 2, and 3, "Java " prints three times in a row.',
     },
   ],
   bugHunters: [
@@ -506,6 +601,53 @@ do {
       options: ['10', '45', '55', '100'],
       correctIndex: 1,
       explanation: 'Inner loop executes 0 + 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 = 45 times.',
+    },
+    {
+      id: 'ch5-qc-6',
+      tag: 'Loop Count',
+      midtermStyle: true,
+      question: 'How many times does the following Java loop execute? Assume that n is a positive integer greater than 3.',
+      code: `int count = 3;
+while (count < n) {
+  count++;
+}`,
+      options: ['n + 3 times', 'n - 2 times', 'n times', 'n - 3 times'],
+      correctIndex: 3,
+      explanation: 'Test with n = 5: count runs for 3 and 4 (2 times = 5 - 3). So it executes exactly n - 3 times.',
+    },
+    {
+      id: 'ch5-qc-7',
+      tag: 'Output Trace',
+      midtermStyle: true,
+      question: 'What value is printed by the following loop?',
+      code: `int result = 1;
+for (int i = 1; i <= 4; i++)
+  result *= i;
+System.out.println(result);`,
+      options: ['24', '16', '10', '4'],
+      correctIndex: 0,
+      explanation: 'This computes 4! (factorial): 1 × 1 = 1, × 2 = 2, × 3 = 6, × 4 = 24.',
+    },
+    {
+      id: 'ch5-qc-8',
+      tag: 'Loop Count',
+      midtermStyle: true,
+      question: 'How many times does this loop execute for a positive integer n?',
+      code: `for (int i = 0; i <= n; i++) {
+  // loop body
+}`,
+      options: ['n - 1 times', 'n times', 'n + 1 times', 'n + 2 times'],
+      correctIndex: 2,
+      explanation: 'i runs from 0 up through n inclusive (0, 1, 2, ..., n), which is n + 1 iterations.',
+    },
+    {
+      id: 'ch5-qc-9',
+      tag: 'True / False',
+      midtermStyle: true,
+      question: 'A do-while loop may execute its body zero times if the condition is initially false.',
+      options: ['True', 'False'],
+      correctIndex: 1,
+      explanation: 'False! A do-while loop is post-test: it executes its body FIRST, then checks the condition, so it ALWAYS runs at least once.',
     },
   ],
 };

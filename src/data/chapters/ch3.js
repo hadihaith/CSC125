@@ -490,5 +490,47 @@ if (number % 2 == 0 ^ number % 3 == 0)
       correctIndex: 2,
       explanation: 'XOR returns true if and only if the two operands differ (one true, one false).',
     },
+    {
+      id: 'ch3-qc-6',
+      tag: 'What is Wrong?',
+      midtermStyle: true,
+      question: 'What is wrong with the following Java code?',
+      code: `if (temperature >= 20)
+  System.out.println("Warm");
+else if (temperature >= 30)
+  System.out.println("Hot");
+else if (temperature >= 40)
+  System.out.println("Very Hot");
+else
+  System.out.println("Cold");`,
+      options: [
+        'The conditions must be checked from the highest value to the lowest value.',
+        'The else statement must be replaced with another else if.',
+        'The comparison operator >= cannot be used with integers.',
+        'The variable temperature cannot be used in an if statement.',
+      ],
+      correctIndex: 0,
+      explanation: 'Because >= 20 is checked first, temperatures like 35 or 45 match "Warm" immediately and never reach "Hot" or "Very Hot". Always check >= 40, then >= 30, then >= 20.',
+    },
+    {
+      id: 'ch3-qc-7',
+      tag: 'True / False',
+      midtermStyle: true,
+      question: 'Math.random() returns an integer from 0 through 1 inclusive.',
+      options: ['True', 'False'],
+      correctIndex: 1,
+      explanation: 'False! Math.random() returns a double d in the range 0.0 <= d < 1.0 (never an integer, and 1.0 is excluded).',
+    },
+    {
+      id: 'ch3-qc-8',
+      tag: 'Fill in the Blank',
+      midtermStyle: true,
+      question: 'Which operator should replace the blank to check that score is between 0 and 100 inclusive?',
+      code: `if (score >= 0 _______ score <= 100)
+  System.out.println("Valid score");`,
+      options: ['&&', '||', '=', '!'],
+      correctIndex: 0,
+      explanation: 'Both conditions must be true at the same time, so use the logical AND operator (&&).',
+    },
   ],
 };

@@ -220,6 +220,94 @@ public class ReadChar {
         },
       ],
     },
+    {
+      id: 'ch4-lab-5',
+      title: 'CheckCharacter (Full Midterm Program)',
+      examStyle: 'Midterm Style',
+      prompt: 'Write a complete Java program according to the numbered instructions below.',
+      instructions: [
+        'Name your class CheckCharacter.',
+        'Include the main method.',
+        "Declare and initialize a character variable ch with the value 'A'.",
+        'Use Character.isLetter() to check whether the character is a letter.',
+        'If it is a letter, use Character.toUpperCase() to convert it to uppercase.',
+        'Check whether it is a vowel (A, E, I, O, U). Display Vowel if it is a vowel; otherwise, display Consonant.',
+        'If it is not a letter, display Invalid input.',
+      ],
+      difficulty: 'Hard',
+      filename: 'CheckCharacter.java',
+      starterCode: `// Write the complete CheckCharacter class below
+`,
+      hint: "Careful with spelling: public (not pubic), String[] args (capital S), char ch = 'A'; (single quotes!), Character.isLetter(ch), Character.toUpperCase(ch), and System.out.println(\"...\");",
+      solution: `public class CheckCharacter {
+  public static void main(String[] args) {
+    char ch = 'A';
+    if (Character.isLetter(ch)) {
+      ch = Character.toUpperCase(ch);
+      if (ch == 'A' || ch == 'E' || ch == 'I' || ch == 'O' || ch == 'U') {
+        System.out.println("Vowel");
+      } else {
+        System.out.println("Consonant");
+      }
+    } else {
+      System.out.println("Invalid input");
+    }
+  }
+}`,
+      expectedOutput: 'Vowel',
+      wrongOutput: 'Check every failed step in the rubric above — watch spelling, quotes, and capitalization.',
+      checks: [
+        {
+          id: 'cls',
+          label: '1. Declares public class CheckCharacter',
+          test: (_, c) => /\bpublic\s+class\s+CheckCharacter\b/.test(c),
+          failHint: 'Watch spelling & capitalization (not "pubic" or "Checkcharacter"): public class CheckCharacter',
+        },
+        {
+          id: 'main',
+          label: '2. Includes public static void main(String[] args)',
+          test: (_, c) => /\bpublic\s+static\s+void\s+main\s*\(\s*String\s*\[\s*\]\s+\w+\s*\)/.test(c),
+          failHint: 'Check spelling & capitalization: public static void main(String[] args) (capital S in String!)',
+        },
+        {
+          id: 'char-init',
+          label: "3. Declares char ch = 'A';",
+          test: (_, c) => /\bchar\s+ch\s*=\s*'A'\s*;/.test(c),
+          failHint: "Use single quotes for a char literal: char ch = 'A';",
+        },
+        {
+          id: 'is-letter',
+          label: '4. Checks Character.isLetter(ch)',
+          test: (_, c) => /\bif\s*\(\s*Character\.isLetter\s*\(\s*ch\s*\)\s*\)/.test(c),
+          failHint: 'Watch spelling: if (Character.isLetter(ch)) — not "Charcacter" or "iLeter"!',
+        },
+        {
+          id: 'to-upper',
+          label: '5. Calls Character.toUpperCase(ch)',
+          test: (_, c) => /Character\.toUpperCase\s*\(\s*ch\s*\)/.test(c),
+          failHint: 'Convert to uppercase using: ch = Character.toUpperCase(ch);',
+        },
+        {
+          id: 'vowel-check',
+          label: '6. Checks vowels A, E, I, O, U and prints "Vowel" / "Consonant"',
+          test: (_, c) =>
+            /ch\s*==\s*'A'/.test(c) &&
+            /ch\s*==\s*'E'/.test(c) &&
+            /ch\s*==\s*'I'/.test(c) &&
+            /ch\s*==\s*'O'/.test(c) &&
+            /ch\s*==\s*'U'/.test(c) &&
+            /System\.out\.println\s*\(\s*"Vowel"\s*\)\s*;/.test(c) &&
+            /System\.out\.println\s*\(\s*"Consonant"\s*\)\s*;/.test(c),
+          failHint: 'Compare each vowel with == and ||, then use System.out.println("Vowel"); and System.out.println("Consonant");',
+        },
+        {
+          id: 'invalid',
+          label: '7. Prints "Invalid input" in the else branch',
+          test: (_, c) => /\belse\b[\s\S]*System\.out\.println\s*\(\s*"Invalid input"\s*\)\s*;/.test(c),
+          failHint: 'In the outer else branch, write: System.out.println("Invalid input");',
+        },
+      ],
+    },
   ],
   predictOutputs: [
     {
@@ -405,6 +493,27 @@ public class Test {
       options: ['2', '3', '4', '5'],
       correctIndex: 1,
       explanation: 'P(0) r(1) o(2) g(3) — "gram" begins at index 3.',
+    },
+    {
+      id: 'ch4-qc-6',
+      tag: 'True / False',
+      midtermStyle: true,
+      question: 'The equals() method returns true when two Strings have the same contents.',
+      options: ['True', 'False'],
+      correctIndex: 0,
+      explanation: 'True! Always use equals() to compare String text contents; == only checks if two variables point to the same object in memory.',
+    },
+    {
+      id: 'ch4-qc-7',
+      tag: 'Fill in the Blank',
+      midtermStyle: true,
+      question: 'Which method should replace the blank to check whether ch is a letter?',
+      code: `char ch = 'a';
+if (Character._______(ch))
+  System.out.println("Letter");`,
+      options: ['isLetter', 'toUpperCase', 'charAt', 'equals'],
+      correctIndex: 0,
+      explanation: 'Character.isLetter(ch) returns true if ch is a letter (uppercase or lowercase) and false otherwise.',
     },
   ],
 };
