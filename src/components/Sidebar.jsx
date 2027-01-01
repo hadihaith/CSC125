@@ -112,6 +112,15 @@ export default function Sidebar({
       />
 
       <aside className={`sidebar ${mobileOpen ? 'open' : ''}`} aria-label="Left vertical navigation">
+        <a
+          href="https://hadihaidar.tech"
+          className="sidebar-home-link"
+          aria-label="Return to hadihaidar.tech home"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Back to hadihaidar.tech</span>
+        </a>
+
         <div className="sidebar-header">
           <div className="brand-mark">{'{ }'}</div>
           <div>

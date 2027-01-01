@@ -181,6 +181,15 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <a
+        href="https://hadihaidar.tech"
+        className="mobile-home-link"
+        aria-label="Return to hadihaidar.tech home"
+      >
+        <span aria-hidden="true">←</span>
+        <span>hadihaith</span>
+      </a>
+
       <Sidebar
         view={view}
         examMode={examMode}
