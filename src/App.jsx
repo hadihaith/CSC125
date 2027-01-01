@@ -184,10 +184,10 @@ export default function App() {
       <a
         href="https://hadihaidar.tech"
         className="mobile-home-link"
-        aria-label="Return to hadihaidar.tech home"
+        aria-label="Visit owner website (hadihaidar.tech)"
       >
         <span aria-hidden="true">←</span>
-        <span>hadihaith</span>
+        <span>Owner website</span>
       </a>
 
       <Sidebar

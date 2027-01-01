@@ -115,10 +115,10 @@ export default function Sidebar({
         <a
           href="https://hadihaidar.tech"
           className="sidebar-home-link"
-          aria-label="Return to hadihaidar.tech home"
+          aria-label="Visit owner website (hadihaidar.tech)"
         >
           <span aria-hidden="true">←</span>
-          <span>Back to hadihaidar.tech</span>
+          <span>Owner website</span>
         </a>
 
         <div className="sidebar-header">
